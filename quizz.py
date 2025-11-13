@@ -16,14 +16,14 @@ if "show_answers" not in st.session_state:
 
 @st.cache_data
 def load_quiz_data(seed):
-    df = pd.read_excel("cau_hoi_dau_thau.xlsx")
+    df = pd.read_excel("TVT-DKV-HV.xlsx")
     random.seed(seed)
     return df.sample(n=50).reset_index(drop=True)
 
 quiz_df = load_quiz_data(st.session_state.quiz_seed)
 
 # Tiêu đề ứng dụng
-st.title("📝 Trắc nghiệm Luật Đấu thầu (50 câu ngẫu nhiên)")
+st.title("📝 Trắc nghiệm ôn thi CHỨNG CHỈ NGHIỆP VỤ CHUYÊN MÔN VỀ ĐẤU THẦU (50 câu ngẫu nhiên)")
 
 # Khởi tạo session state để lưu đáp án người dùng
 if "answers" not in st.session_state:
